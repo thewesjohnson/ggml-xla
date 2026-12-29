@@ -1,6 +1,8 @@
 # `ggml-xla`: Stock `llama.cpp` on Cloud TPU via PJRT and StableHLO
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/thewesjohnson/ggml-xla/blob/main/notebooks/ggml_xla_tpu_quickstart.ipynb)
+[![CI](https://github.com/thewesjohnson/ggml-xla/actions/workflows/ci.yml/badge.svg)](https://github.com/thewesjohnson/ggml-xla/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 `ggml-xla` is a pure C++, dynamically loaded `ggml` backend (`GGML_BACKEND_PATH=libggml-xla.so`) that runs **unmodified `llama.cpp`** on Google Cloud TPU (`v5e` and `v6e`, 1 to 8 chips) through the public **PJRT C API** and user-installed `libtpu.so`.
 
