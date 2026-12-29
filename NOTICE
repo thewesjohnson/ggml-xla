@@ -1,0 +1,14 @@
+ggml-xla
+Copyright 2026 Wes Johnson
+
+This product includes software derived from or compatible with:
+
+1. JAX Ragged Paged Attention (Apache License 2.0)
+   - Original source: jax-ml/jax (`jax/experimental/pallas/ops/tpu/ragged_paged_attention/kernel.py`,
+     authored by Jevin Jiang et al., Google LLC).
+   - `src/mosaic_rpa.h` and `src/rpa_struct.h` reimplement the Mosaic lowering of a two-cache
+     adaptation (separate K and V page arrays matching llama.cpp's KV cache layout) in C++.
+
+2. OpenXLA PJRT C API header (`pjrt_c_api.h`, Apache License 2.0)
+   - `src/pjrt_rt.h` loads a user-installed `libtpu.so` or CPU PJRT plugin dynamically at runtime
+     via the public PJRT C API; no OpenXLA or libtpu binaries are bundled in this repository.

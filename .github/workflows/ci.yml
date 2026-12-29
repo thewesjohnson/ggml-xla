@@ -1,0 +1,33 @@
+name: Build & Unit Check (CPU)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build-plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Clone & build stock llama.cpp (GGML_BACKEND_DL=ON)
+        run: |
+          git clone --depth 1 https://github.com/ggml-org/llama.cpp.git /tmp/llama.cpp
+          cmake -S /tmp/llama.cpp -B /tmp/llama.cpp/build -DGGML_BACKEND_DL=ON -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/llama.cpp/build -j --target ggml-base llama-completion
+
+      - name: Fetch public PJRT C API header
+        run: |
+          mkdir -p /tmp/pjrt
+          curl -fsSL -o /tmp/pjrt/pjrt_c_api.h \
+            https://raw.githubusercontent.com/openxla/xla/main/xla/pjrt/c/pjrt_c_api.h
+
+      - name: Build libggml-xla.so
+        run: |
+          cmake -S . -B build \
+            -DLLAMA_CPP_DIR=/tmp/llama.cpp \
+            -DLLAMA_CPP_BUILD_DIR=/tmp/llama.cpp/build/bin \
+            -DPJRT_C_API_DIR=/tmp/pjrt
+          cmake --build build -j
+          ls -lh build/libggml-xla.so
