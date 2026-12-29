@@ -9,12 +9,12 @@ jobs:
   build-plugin:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Clone & build stock llama.cpp (GGML_BACKEND_DL=ON)
         run: |
           git clone --depth 1 https://github.com/ggml-org/llama.cpp.git /tmp/llama.cpp
-          cmake -S /tmp/llama.cpp -B /tmp/llama.cpp/build -DGGML_BACKEND_DL=ON -DCMAKE_BUILD_TYPE=Release
+          cmake -S /tmp/llama.cpp -B /tmp/llama.cpp/build -DGGML_BACKEND_DL=ON -DGGML_NATIVE=OFF -DGGML_CCACHE=OFF -DCMAKE_BUILD_TYPE=Release
           cmake --build /tmp/llama.cpp/build -j --target ggml-base llama-completion
 
       - name: Fetch public PJRT C API header
